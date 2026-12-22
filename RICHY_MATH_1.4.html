@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f2e9">
+<title>RICHY MATH</title>
+<style>
+:root{--bg:#f6f3eb;--card:#fffefa;--ink:#24231f;--muted:#66645d;--line:#e4e0d6;--accent:#a74728;--accent-soft:#fff0e7;--green:#315d43;--green-bg:#e9f2e6;--red:#9c3930;--red-bg:#faeae7;--shadow:0 8px 26px rgba(55,43,29,.055)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:980px;margin:auto;padding:22px 18px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:4px 2px 20px}.brand{font-size:23px;font-weight:950;letter-spacing:-1.1px}.brand span{color:var(--accent)}.tag{font-size:12px;color:var(--muted);font-weight:750;letter-spacing:.08em}
+.hero{background:#f9e9d8;border:1px solid #efd9c5;border-radius:26px;padding:30px;position:relative;overflow:hidden}.hero:after{content:"＋";position:absolute;right:24px;top:8px;font-size:72px;color:#b76a4d22;font-weight:300}.hero h1{font-size:clamp(28px,5vw,43px);line-height:1.04;letter-spacing:-1.8px;margin:0 0 10px}.hero p{margin:0;color:#62564c;font-size:17px;line-height:1.5;max-width:570px}
+h2{font-size:23px;letter-spacing:-.7px;margin:30px 0 14px}.topics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.topic{border:1.5px solid var(--line);border-radius:19px;background:var(--card);padding:17px;text-align:left;cursor:pointer;color:inherit;min-height:145px;transition:.15s}.topic:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.topic.active{border:2px solid var(--accent);background:#fff8f1;padding:16.5px}.topic .ico{width:39px;height:39px;border-radius:12px;background:#f4eee5;display:grid;place-items:center;color:var(--accent);font-weight:900;font-size:22px;margin-bottom:12px}.topic strong{display:block;font-size:18px;margin-bottom:4px}.topic small{color:var(--muted);font-size:14px;line-height:1.35}.count{float:right;color:var(--muted);font-size:13px;font-weight:750}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}.level{border:1.5px solid var(--line);border-radius:16px;background:var(--card);padding:14px;text-align:left;cursor:pointer;color:var(--ink)}.level.active{border:2px solid var(--accent);background:#fff8f1;padding:13.5px}.level .level-icon{font-size:20px;color:var(--accent);font-weight:900;margin-bottom:7px}.level strong{display:block;font-size:16px}.level small{display:block;color:var(--muted);font-size:12px;margin-top:3px;line-height:1.35}.panel{background:var(--card);border:1px solid var(--line);border-radius:23px;padding:24px;margin-top:20px;box-shadow:var(--shadow)}.eyebrow{font-weight:800;color:var(--accent);font-size:14px}.eyebrow span{color:#aaa;margin:0 8px}.panel h2{margin:10px 0 18px;font-size:clamp(24px,4vw,32px)}.question{min-height:142px;border:1px solid #e8e3d8;border-radius:19px;background:#f7f4ed;display:grid;place-items:center;text-align:center;padding:22px;font-family:Georgia,serif;font-size:clamp(29px,6vw,42px);letter-spacing:.2px}.question .sub{display:block;font:600 14px system-ui;color:var(--muted);margin-top:12px}.answer-label{font-size:19px;font-weight:850;margin:22px 0 9px}.answer-row{display:flex;gap:10px}.answer-row input{min-width:0;flex:1;border:1.5px solid #d8d3c8;border-radius:14px;padding:15px 16px;font-size:20px;background:#fffefa;color:var(--ink);outline:none}.answer-row input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #a7472818}.btn{border:0;border-radius:13px;padding:14px 19px;font-weight:850;font-size:16px;cursor:pointer;background:var(--accent);color:white}.btn.secondary{background:#fffefa;color:var(--ink);border:1.5px solid #d8d3c8}.btn:disabled{opacity:.45;cursor:not-allowed}.feedback{margin-top:13px;border-radius:14px;padding:14px 16px;font-weight:650;line-height:1.45;display:none}.feedback.good{display:block;background:var(--green-bg);color:var(--green)}.feedback.bad{display:block;background:var(--red-bg);color:var(--red)}.actions{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid var(--line);margin-top:20px;padding-top:17px}.linkbtn{border:0;background:none;color:var(--accent);font-weight:800;font-size:16px;cursor:pointer;padding:10px 0}.progress{margin-top:20px}.progress-head{display:flex;justify-content:space-between;align-items:end;gap:10px}.progress-head h2{margin:0 0 12px}.big{font-size:42px;font-weight:950;letter-spacing:-2px}.bar{height:10px;background:#e9e5db;border-radius:20px;overflow:hidden;margin:12px 0 22px}.bar div{height:100%;width:0;background:var(--accent);border-radius:20px;transition:width .25s}.tiles{display:grid;grid-template-columns:repeat(10,1fr);gap:8px}.tile{aspect-ratio:1;border:1px solid var(--line);border-radius:12px;background:#f7f4ed;font-weight:850;font-size:16px;color:var(--ink)}.tile.done{background:var(--green-bg);color:var(--green);border-color:#d6e5d2}.tile.current{outline:2px solid var(--accent);outline-offset:1px}.legend{display:flex;gap:18px;color:var(--muted);font-size:13px;margin-top:14px;flex-wrap:wrap}.dot{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:6px;background:#f7f4ed;border:1px solid var(--line)}.dot.done{background:var(--green-bg);border-color:#d6e5d2}.foot{color:var(--muted);font-size:13px;margin-top:22px;text-align:center}
+@media(max-width:650px){.levels{gap:7px}.level{padding:10px}.level.active{padding:9.5px}.level strong{font-size:14px}.level small{font-size:11px}.wrap{padding:14px 13px 35px}.hero{padding:23px 20px}.topics{gap:8px}.topic{padding:12px;min-height:136px}.topic.active{padding:11.5px}.topic strong{font-size:15px}.topic small{font-size:12px}.topic .ico{width:34px;height:34px}.panel{padding:18px}.answer-row{flex-direction:column}.answer-row .btn{width:100%}.tiles{grid-template-columns:repeat(5,1fr)}.actions{align-items:stretch}.actions button{font-size:14px}.tag{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">RICHY <span>MATH</span></div><div class="tag">INTERACTIVE MATH · PROCVIČOVÁNÍ</div></header>
+<section class="hero"><h1>Matematika krok za krokem.</h1><p>Vyber si téma, vypočítej příklad a hned si ověř výsledek. Každým vyřešeným úkolem se posouváš dál.</p></section>
+<h2>Vyber si téma</h2>
+<div class="topics" id="topics">
+<button class="topic active" data-topic="percent"><span class="count" id="count-percent">0/10</span><div class="ico">%</div><strong>Procenta</strong><small>Procentová část, základ i změny</small></button>
+<button class="topic" data-topic="equations"><span class="count" id="count-equations">0/10</span><div class="ico">x</div><strong>Rovnice</strong><small>Najdi neznámou hodnotu x</small></button>
+<button class="topic" data-topic="geometry"><span class="count" id="count-geometry">0/10</span><div class="ico">△</div><strong>Geometrie</strong><small>Obvody a obsahy útvarů</small></button>
+</div>
+<h2>Vyber si obtížnost</h2>
+<div class="levels" id="levels">
+<button class="level active" data-level="basics"><div class="level-icon">▮</div><strong>Základy</strong><small>Jednodušší příklady a postupy</small></button>
+<button class="level" data-level="practice"><div class="level-icon">▥</div><strong>Procvičení</strong><small>Více kroků a desetinná čísla</small></button>
+<button class="level" data-level="challenge"><div class="level-icon">▤</div><strong>Výzva</strong><small>Složitější úlohy a kombinace</small></button>
+</div>
+<section class="panel">
+<div class="eyebrow" id="task-meta">Úloha 1 z 10 <span>|</span> Procenta</div>
+<h2 id="task-title">Vypočítej výsledek</h2>
+<div class="question" id="question">Kolik je 10 % z 80?</div>
+<div class="answer-label">Tvůj výsledek</div>
+<div class="answer-row"><input id="answer" inputmode="decimal" autocomplete="off" placeholder="Napiš číselný výsledek" aria-label="Tvůj výsledek"><button class="btn" id="check">Zkontrolovat</button></div>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+<div class="actions">
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+<button class="linkbtn" id="hint" type="button">ⓘ Nápověda</button>
+<button class="btn secondary" id="prev" type="button">← Předchozí</button>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
+<button class="btn secondary" id="skip" type="button">Přeskočit</button>
+<button class="btn" id="next" type="button" disabled>Další úloha →</button>
+</div></div>
+</section>
+<section class="panel progress">
+<div class="progress-head"><div><h2>Můj postup</h2><div><span class="big" id="total">0</span> <span style="color:var(--muted)">z 30 vyřešeno</span></div></div></div>
+<div class="bar"><div id="bar-fill"></div></div>
+<div class="progress-head"><strong id="progress-topic">Procenta</strong><strong id="progress-count">0 / 10</strong></div>
+<div class="tiles" id="tiles"></div>
+<div class="legend"><span><i class="dot"></i> Nevyřešeno</span><span><i class="dot done"></i> Vyřešeno</span></div>
+<div class="actions"><span style="font-size:13px;color:var(--muted)">Postup se ukládá v tomto prohlížeči.</span><button class="linkbtn" id="reset">Vynulovat postup</button></div>
+</section>
+<div class="foot">RICHY MATH · Uč se vlastním tempem.</div>
+</div>
+<script>
+const data={
+percent:{name:"Procenta",title:"Vypočítej procenta",tasks:[
+["Kolik je 10 % z 80?",8,"10 % znamená jednu desetinu. Vypočítej 80 ÷ 10."],
+["Kolik je 25 % z 200?",50,"25 % je jedna čtvrtina. Vypočítej 200 ÷ 4."],
+["Kolik je 50 % ze 120?",60,"50 % je polovina. Vyděl 120 dvěma."],
+["Kolik je 20 % ze 150?",30,"10 % ze 150 je 15. Dvacet procent je dvojnásobek."],
+["Kolik je 5 % ze 200?",10,"Nejprve najdi 10 % a potom polovinu."],
+["Kolik procent je 15 z 60?",25,"Vyděl 15 číslem 60 a výsledek vynásob 100."],
+["Cena 400 Kč se snížila o 10 %. Jaká je nová cena v Kč?",360,"10 % ze 400 Kč je 40 Kč. Odečti slevu."],
+["Kolik je 75 % z 40?",30,"75 % jsou tři čtvrtiny. Vypočítej 40 ÷ 4 × 3."],
+["Číslo 80 se zvýšilo o 25 %. Jaké je nové číslo?",100,"25 % z 80 je 20. Přičti 20 k původnímu číslu."],
+["12 je 30 % z jakého čísla?",40,"Jestliže 30 % je 12, pak 10 % je 4 a 100 % je 40."]]},
+equations:{name:"Rovnice",title:"Vypočítej hodnotu x",tasks:[
+["x − 6 = 3",9,"Přičti 6 k oběma stranám rovnice."],
+["x + 8 = 15",7,"Odečti 8 od obou stran."],
+["3x = 21",7,"Obě strany vyděl třemi."],
+["x ÷ 4 = 5",20,"Obě strany vynásob čtyřmi."],
+["2x + 3 = 13",5,"Nejprve odečti 3, potom vyděl dvěma."],
+["5x − 10 = 15",5,"Přičti 10 a výsledek vyděl pěti."],
+["x + 12 = 30",18,"Odečti 12 od obou stran."],
+["4x = 36",9,"Vyděl obě strany čtyřmi."],
+["3x + 6 = 24",6,"Odečti 6 a potom vyděl třemi."],
+["2x − 7 = 19",13,"Přičti 7 k oběma stranám a vyděl dvěma."]]},
+geometry:{name:"Geometrie",title:"Vypočítej výsledek",tasks:[
+["Obdélník má strany 5 cm a 3 cm. Jaký je jeho obvod v cm?",16,"Obvod obdélníku: 2 × (délka + šířka)."],
+["Čtverec má stranu 6 cm. Jaký je jeho obsah v cm²?",36,"Obsah čtverce: strana × strana."],
+["Obdélník má strany 8 cm a 4 cm. Jaký je jeho obsah v cm²?",32,"Obsah obdélníku: délka × šířka."],
+["Čtverec má stranu 7 cm. Jaký je jeho obvod v cm?",28,"Obvod čtverce: 4 × strana."],
+["Trojúhelník má základnu 10 cm a výšku 6 cm. Jaký je obsah v cm²?",30,"Obsah trojúhelníku: (základna × výška) ÷ 2."],
+["Kruh má poloměr 3 cm. Použij π = 3,14. Jaký je obvod v cm? Zaokrouhli na 2 desetinná místa.",18.85,"Obvod kruhu: 2 × π × poloměr. Zaokrouhli na dvě desetinná místa."],
+["Obdélník má obsah 48 cm² a šířku 6 cm. Jaká je délka v cm?",8,"Délku získáš tak, že obsah vydělíš šířkou."],
+["Čtverec má obsah 81 cm². Jak dlouhá je jeho strana v cm?",9,"Hledej číslo, které vynásobené samo sebou dá 81."],
+["Trojúhelník má strany 5 cm, 6 cm a 7 cm. Jaký je jeho obvod v cm?",18,"Sečti délky všech tří stran."],
+["Kruh má průměr 10 cm. Použij π = 3,14. Jaký je jeho obsah v cm²? Zaokrouhli na 2 desetinná místa.",78.5,"Poloměr je polovina průměru. Obsah kruhu: π × poloměr²."]]}
+};
+data.percent.tasks[2]=["Kolik je 50 % ze 120?",60,"50 % je polovina. Vyděl 120 dvěma."];
+const extra={
+percent:{
+practice:[
+["Kolik je 12,5 % z 160?",20,"12,5 % je jedna osmina. Vyděl 160 osmi."],
+["Kolik je 35 % z 240?",84,"Najdi 10 % a 5 %, potom sestav 35 %."],
+["Cena 750 Kč se zvýšila o 8 %. Jaká je nová cena v Kč?",810,"Vypočítej 8 % z původní ceny a přičti je."],
+["Kolik procent je 18 z 72?",25,"Vyděl část základem a výsledek převeď na procenta."],
+["Po slevě 20 % stojí zboží 640 Kč. Jaká byla původní cena v Kč?",800,"Po slevě zůstává 80 % původní ceny."],
+["Kolik je 2,5 % z 400?",10,"1 % ze 400 je 4. Vypočítej 2,5 %."],
+["Počet žáků vzrostl z 40 na 50. O kolik procent vzrostl?",25,"Porovnej přírůstek s původním počtem 40."],
+["Z 300 Kč se utratilo 45 Kč. Kolik procent částky se utratilo?",15,"Vyděl utracenou částku původní částkou a vynásob 100."],
+["Z 300 Kč se utratilo 45 Kč. Kolik procent částky se utratilo?",15,"Vyděl utracenou částku původní částkou a vynásob 100."],
+["Po zdražení o 10 % stojí výrobek 550 Kč. Jaká byla původní cena?",500,"550 Kč představuje 110 % původní ceny."]
+],
+challenge:[
+["Cena 1 200 Kč se nejprve snížila o 15 % a potom zvýšila o 10 %. Jaká je konečná cena v Kč?",1122,"Proveď obě procentní změny postupně; druhá se počítá z nové ceny."],
+["Ve třídě je 28 žáků, 25 % z nich chodí pěšky. Kolik žáků chodí pěšky?",7,"Vypočítej jednu čtvrtinu z 28."],
+["Číslo se zvýšilo o 20 % na 360. Jaká byla původní hodnota?",300,"360 představuje 120 % původní hodnoty."],
+["Ve třídě je 28 žáků, 25 % z nich chodí pěšky. Kolik žáků chodí pěšky?",7,"Vypočítej jednu čtvrtinu z 28."],
+["Cena 800 Kč se snížila na 680 Kč. O kolik procent se snížila?",15,"Rozdíl vyděl původní cenou a výsledek vynásob 100."],
+["Po dvou stejných slevách 10 % stojí výrobek 810 Kč. Jaká byla původní cena?",1000,"Po každé slevě zůstává 90 % aktuální ceny."],
+["40 % čísla je 56. Urči číslo.",140,"Převeď 40 % na desetinné číslo a vyjádři celý základ."],
+["Počet obyvatel 2 000 vzrostl o 6 %. Kolik obyvatel je nyní?",2120,"Vypočítej šest procent z původního počtu a přičti."],
+["Cena 500 Kč se zvýšila o 12 % a pak se snížila o 12 %. Jaká je konečná cena?",492.8,"Procentní zvýšení a snížení se počítají z různých základů."],
+["Z 250 výrobků je 8 % vadných. Kolik výrobků je bez vady?",230,"Nejprve zjisti počet vadných výrobků a odečti ho od celku."]
+]},
+equations:{
+practice:[
+["3x + 7 = 28",7,"Odečti 7 a potom vyděl třemi."],
+["5(x − 2) = 30",8,"Nejprve vyděl obě strany pěti."],
+["0,5x + 4 = 10",12,"Odečti 4 a vyděl 0,5."],
+["2x + 5 = x + 13",8,"Odečti x a potom odečti 5."],
+["(x + 3) ÷ 2 = 9",15,"Vynásob obě strany dvěma a odečti 3."],
+["4x − 6 = 2x + 10",8,"Převeď členy s x na jednu stranu a čísla na druhou."],
+["7x = 3x + 20",5,"Odečti 3x a vyděl čtyřmi."],
+["2(x + 4) = 22",7,"Vyděl dvěma a odečti 4."],
+["x ÷ 3 + 5 = 11",18,"Odečti 5 a výsledek vynásob třemi."],
+["0,2x = 9",45,"Vyděl obě strany číslem 0,2."]
+],
+challenge:[
+["3(2x − 4) = 30",7,"Nejprve vyděl obě strany třemi."],
+["4(x + 2) − 3 = 2x + 11",3,"Rozeber závorku a seskup členy s x."],
+["(2x − 5) ÷ 3 = 7",13,"Vynásob obě strany třemi a potom přičti 5."],
+["0,4x + 6 = 18",30,"Odečti 6 a vyděl 0,4."],
+["5( x − 1) = 3x + 9",7,"Rozeber závorku a převeď členy s x."],
+["2(3x + 1) = 4x + 18",8,"Rozeber závorku a odečti 4x."],
+["(x − 4) ÷ 2 + 3 = 9",16,"Odečti 3, vynásob dvěma a přičti 4."],
+["7 − 2(x − 1) = 1",4,"Rozeber závorku a pečlivě hlídej znaménka."],
+["0,5(x + 6) = 11",16,"Vyděl obě strany 0,5 a odečti 6."],
+["3(x − 2) + 2(x + 1) = 23",5,"Rozeber obě závorky a spoj podobné členy."]
+]},
+geometry:{
+practice:[
+["Obdélník má obvod 30 cm a jednu stranu 9 cm. Jaká je druhá strana v cm?",6,"Polovina obvodu je součet délky a šířky."],
+["Trojúhelník má základnu 12 cm a výšku 5 cm. Jaký je obsah v cm²?",30,"Obsah trojúhelníku je polovina součinu základny a výšky."],
+["Kruh má poloměr 4 cm. Použij π = 3,14. Jaký je obsah v cm²? Zaokrouhli na 2 desetinná místa.",50.24,"Obsah kruhu souvisí s druhou mocninou poloměru."],
+["Čtverec má obvod 36 cm. Jaký je jeho obsah v cm²?",81,"Nejprve zjisti délku jedné strany."],
+["Obdélník má obsah 72 cm² a délku 12 cm. Jaký je obvod v cm?",36,"Vypočítej šířku z obsahu a potom obvod."],
+["Trojúhelník má strany 8 cm, 10 cm a 12 cm. Jaký je obvod v cm?",30,"Sečti všechny tři strany."],
+["Kruh má průměr 8 cm. Použij π = 3,14. Jaký je obvod v cm? Zaokrouhli na 2 desetinná místa.",25.12,"Obvod kruhu vypočítáš z průměru a čísla π."],
+["Obdélník má strany 7,5 cm a 4 cm. Jaký je obsah v cm²?",30,"Vynásob délku a šířku."],
+["Trojúhelník má obsah 24 cm² a základnu 8 cm. Jaká je výška v cm?",6,"Uprav vztah pro obsah trojúhelníku tak, aby zůstala výška."],
+["Čtverec má obsah 121 cm². Jaký je jeho obvod v cm?",44,"Najdi stranu čtverce a vynásob ji čtyřmi."]
+],
+challenge:[
+["Pravoúhlý trojúhelník má odvěsny 6 cm a 8 cm. Jak dlouhá je přepona v cm?",10,"Použij Pythagorovu větu."],
+["Kruh má poloměr 5 cm. Použij π = 3,14. Jaký je obsah v cm²? Zaokrouhli na 2 desetinná místa.",78.5,"Obsah kruhu se vypočítá z druhé mocniny poloměru."],
+["Obdélník má obvod 50 cm. Délka je o 5 cm větší než šířka. Jaká je délka v cm?",15,"Polovina obvodu je součet obou stran."],
+["Trojúhelník má základnu 14 cm a obsah 49 cm². Jaká je výška v cm?",7,"Uprav vzorec pro obsah trojúhelníku."],
+["Čtverec má úhlopříčku 10√2 cm. Jaký je jeho obsah v cm²?",100,"U čtverce platí, že obsah lze určit z druhé mocniny úhlopříčky."],
+["Krychle má hranu 4 cm. Jaký je její objem v cm³?",64,"Objem krychle získáš vynásobením tří stejných hran."],
+["Kvádr má rozměry 3 cm, 4 cm a 5 cm. Jaký je jeho objem v cm³?",60,"Vynásob délku, šířku a výšku."],
+["Obdélník má obsah 96 cm² a délku 12 cm. Jaký je jeho obvod v cm?",40,"Vyděl obsah délkou, získáš šířku."],
+["Pravoúhlý trojúhelník má přeponu 13 cm a jednu odvěsnu 5 cm. Jaká je druhá odvěsna v cm?",12,"Použij Pythagorovu větu a odečti druhou mocninu známé odvěsny."],
+["Válec má obsah podstavy 25 cm² a výšku 8 cm. Jaký je objem v cm³?",200,"Objem válce je obsah podstavy krát výška."]
+]}
+};
+
+const $=id=>document.getElementById(id);
+let topic="percent",level="basics",index=0,checked=false;
+let solved=JSON.parse(localStorage.getItem("richyMathSolved")||'{"percent":[],"equations":[],"geometry":[]}');
+let levelSolved={};
+try { levelSolved=JSON.parse(localStorage.getItem("richyMathLevelSolved")||"{}")||{}; } catch(e) { levelSolved={}; }
+["percent","equations","geometry"].forEach(k=>{
+ const old=levelSolved[k];
+ levelSolved[k]={
+   basics:Array.isArray(old?.basics)?old.basics:(Array.isArray(old)?old:(solved[k]||[])),
+   practice:Array.isArray(old?.practice)?old.practice:[],
+   challenge:Array.isArray(old?.challenge)?old.challenge:[]
+ };
+});
+function tasks(){return level==="basics"?data[topic].tasks:extra[topic][level]}
+function currentSolved(){return levelSolved[topic][level]}
+function save(){localStorage.setItem("richyMathLevelSolved",JSON.stringify(levelSolved));solved[topic]=levelSolved[topic].basics;localStorage.setItem("richyMathSolved",JSON.stringify(solved))}
+function render(){
+ const t=data[topic],task=tasks()[index];checked=currentSolved().includes(index);
+ $("task-meta").innerHTML=`Úloha ${index+1} z 10 <span>|</span> ${t.name} · ${levelName()}`;
+ $("task-title").textContent=level==="basics"?t.title:(level==="practice"?"Procvič si postup":"Vyzkoušej výzvu");
+ $("question").textContent=task[0];
+ $("answer").value="";$("answer").disabled=checked;$("check").disabled=checked;
+ $("next").disabled=!checked;$("feedback").className="feedback";$("feedback").textContent="";$("feedback").style.display="none";$("feedback").dataset.hintOpen="no";
+ if(checked){$("feedback").className="feedback good";$("feedback").textContent="✓ Správně! Tento úkol už máš splněný."}
+ $("hint").textContent="ⓘ Nápověda";
+ $("feedback").style.background="";$("feedback").style.color="";
+ $("skip").disabled=checked;
+ document.querySelectorAll(".topic").forEach(b=>b.classList.toggle("active",b.dataset.topic===topic));
+ document.querySelectorAll(".level").forEach(b=>b.classList.toggle("active",b.dataset.level===level));
+ updateProgress();
+}
+function levelName(){return {basics:"Základy",practice:"Procvičení",challenge:"Výzva"}[level]}
+function updateProgress(){
+ let total=Object.keys(data).reduce((sum,k)=>sum+["basics","practice","challenge"].reduce((n,l)=>n+levelSolved[k][l].length,0),0);
+ $("total").textContent=total;$("bar-fill").style.width=(total/90*100)+"%";
+ Object.keys(data).forEach(k=>{$("count-"+k).textContent=["basics","practice","challenge"].reduce((n,l)=>n+levelSolved[k][l].length,0)+"/30"});
+ $("progress-topic").textContent=data[topic].name+" · "+levelName();$("progress-count").textContent=currentSolved().length+" / 10";
+ $("tiles").innerHTML="";
+ tasks().forEach((_,i)=>{let b=document.createElement("button");b.className="tile"+(currentSolved().includes(i)?" done":"")+(i===index?" current":"");b.textContent=currentSolved().includes(i)?i+1+" ✓":i+1;b.title="Úloha "+(i+1);b.onclick=()=>{index=i;render()};$("tiles").appendChild(b)});
+}
+function check(){
+ if(checked)return;let raw=$("answer").value.trim().replace(",",".");let val=Number(raw);
+ if(raw===""||!Number.isFinite(val)){$("feedback").className="feedback bad";$("feedback").style.display="block";$("feedback").textContent="Napiš prosím číselný výsledek.";return}
+ let expected=tasks()[index][1],ok=Math.abs(val-expected)<0.011;
+ if(ok){currentSolved().push(index);currentSolved().sort((a,b)=>a-b);save();checked=true;$("answer").disabled=true;$("check").disabled=true;$("next").disabled=false;$("feedback").className="feedback good";$("feedback").style.display="block";$("feedback").textContent="✓ Správně! Paráda, úloha je vyřešená."}
+ else{$("feedback").className="feedback bad";$("feedback").style.display="block";$("feedback").textContent="Ještě to není ono. Zkus výpočet znovu nebo využij nápovědu."}
+ updateProgress();
+}
+document.querySelectorAll(".topic").forEach(b=>b.onclick=()=>{topic=b.dataset.topic;index=0;render()});
+document.querySelectorAll(".level").forEach(b=>b.onclick=()=>{level=b.dataset.level;index=0;render()});
+$("check").onclick=check;
+$("prev").onclick=()=>{if(index>0){index--;render()}};
+$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")check()});
+$("next").onclick=()=>{if(index<9)index++;else index=0;render()};
+$("hint").onclick=()=>{
+ const box=$("feedback");
+ if(box.dataset.hintOpen==="yes"){box.dataset.hintOpen="no";box.className="feedback";box.textContent="";box.style.display="none";box.style.background="";box.style.color="";return;}
+ box.dataset.hintOpen="yes";box.className="feedback";box.textContent="Nápověda: "+tasks()[index][2];
+ box.style.display="block";box.style.background="#f7f0df";box.style.color="#70552d";
+};
+$("skip").onclick=()=>{
+ if(index<tasks().length-1){index++;}else{index=0;}
+ render();
+};
+$("reset").onclick=()=>{if(confirm("Opravdu chceš vynulovat celý postup ve všech tématech a obtížnostech?")){levelSolved={percent:{basics:[],practice:[],challenge:[]},equations:{basics:[],practice:[],challenge:[]},geometry:{basics:[],practice:[],challenge:[]}};solved={percent:[],equations:[],geometry:[]};save();render()}};
+render();
+</script>
+</body></html>
